@@ -19,12 +19,10 @@
 
 - Idle notifications are now bound to the exact SDK connection generations that accepted their positioned identity prerequisite; raw-only recipients receive identity and idle through the same bounded writer command. Late joins, replaced generations, and saturated writers therefore cannot receive a dependent Telegram idle through an unrelated global broadcast.
 - When OSC 8 hyperlinks are enabled, the `/login` URL row is now an anchor pointing at itself, so a login URL wider than the pane stays clickable on every wrapped fragment. A login URL is one unbreakable token, so a pane narrower than the URL splits it across rows; the row printed the bare URL, so the wrap layer had no link to carry (#4711) and every fragment rendered as dead text. Bare URLs in Markdown prose already got this treatment; the login row did not. The existing hyperlink policy still disables OSC 8 where the terminal or user settings do not support it.
+- Coordinator no longer treats native exact-unlink placeholders (empty `.gjc-delete-*.json`) as live projection JSON. Directory scans skip dotfiles and zero-byte files before open, apply the parse cap only after that filter, and never map scan exhaustion to `coordinator_state_unreadable`. Session-state lock reclaim reuses one quarantine name per acquire cycle and removes a verified-empty leftover at that name before exchange. `gjc gc --empty-delete-receipts --root/--manifest` reports or prunes only operator-supplied empty receipts (inode identity + symlink-root reject; no hardcoded host paths).
 - Foreground activity animation now uses layout-only TUI repaints, avoiding repeated reconstruction of unchanged transcript content during long sessions.
 - Notification adapters can now opt into one live representation per native effect: adapters that accept a positioned event are excluded from its matching raw fan-out, while ordinary direct SDK and raw-only legacy subscribers retain their existing delivery. Telegram opts in, preventing turn output, tool activity, and reasoning summaries from rendering twice after #4570; acknowledged terminal shutdown delivery is unchanged.
 - Lean notifications no longer replay a retained completion receipt at idle when identical text was already delivered immediately before an autonomous `ask`; distinct receipts and other settlement windows remain preserved.
-
-## [0.15.2] - 2026-08-25
-
 ### Changed
 
 - Version 0.15.1 was tagged but never published: release automation failed while deriving release notes, before any package reached npm. Everything listed under `## [0.15.1]` below ships in this release.
