@@ -2,9 +2,11 @@
 
 ## [Unreleased]
 
-### Fixed
+### Breaking Changes
 
-- Auth-gateway boot and dispatch are now provider-scoped: model catalogs reject cross-provider id ambiguity, Codex rows retain `openai-codex-responses`, and requests cannot borrow credentials from another provider.
+- `AuthGatewayServerOptions` now requires `providerScope` and `listModels`; direct `@gajae-code/ai` callers must construct one gateway instance per provider and pass the provider-filtered source catalog. This matches the mandatory `--provider=<id>` CLI migration and prevents cross-provider model and credential ambiguity.
+
+### Fixed
 
 ## [0.15.2] - 2026-08-25
 
